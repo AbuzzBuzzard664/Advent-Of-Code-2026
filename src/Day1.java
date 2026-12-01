@@ -15,7 +15,7 @@ public class Day1 implements IDay {
             }
         }
         int res = 1;
-        for(int i =0; i < 3; i++) {
+        for(int i = 0; i < 3; i++) {
             int mapFreq = Collections.max(frequencies.values());
             for(String key: frequencies.keySet()) {
                 if (frequencies.get(key) == mapFreq) {
@@ -41,7 +41,7 @@ public class Day1 implements IDay {
             }
         }
         int res = 1;
-        for(int i =0; i < 3; i++) {
+        for(int i = 0; i < 3; i++) {
             int mapFreq = Collections.min(frequencies.values());
             for(String key: frequencies.keySet()) {
                 if (frequencies.get(key) == mapFreq) {
