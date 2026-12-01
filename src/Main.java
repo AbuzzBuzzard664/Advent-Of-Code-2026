@@ -33,8 +33,7 @@ public class Main {
 
             System.out.print("Use sample input? (y/N): ");
             boolean useSample = sc.nextLine().trim().equalsIgnoreCase("y");
-            
-            // Matches your existing "./inputs/input1.txt" naming convention
+                        
             String fileName = useSample 
                     ? "inputs/sample" + input + ".txt" 
                     : "inputs/input" + input + ".txt";
