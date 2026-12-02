@@ -5,15 +5,7 @@ public class Day1 implements IDay {
     @Override
     public Number part_1(String input) {
         List<String> lines = get_lines(input);
-        Map<String, Integer> frequencies = new HashMap<>();
-        
-        for(String line: lines) {
-            if (frequencies.containsKey(line.trim())) {
-                frequencies.put(line.trim(), frequencies.get(line.trim()) + 1);
-            } else {
-                frequencies.put(line.trim(), 1);
-            }
-        }
+        Map<String, Integer> frequencies = getFrequencies(lines);
         int res = 1;
         for(int i = 0; i < 3; i++) {
             int mapFreq = Collections.max(frequencies.values());
@@ -28,11 +20,8 @@ public class Day1 implements IDay {
         return res; 
     }
 
-    @Override
-    public Number part_2(String input) {
-        List<String> lines = get_lines(input);
+    public static Map<String, Integer> getFrequencies(List<String> lines) {
         Map<String, Integer> frequencies = new HashMap<>();
-        
         for(String line: lines) {
             if (frequencies.containsKey(line.trim())) {
                 frequencies.put(line.trim(), frequencies.get(line.trim()) + 1);
@@ -40,6 +29,13 @@ public class Day1 implements IDay {
                 frequencies.put(line.trim(), 1);
             }
         }
+        return frequencies;
+    }
+
+    @Override
+    public Number part_2(String input) {
+        List<String> lines = get_lines(input);
+        Map<String, Integer> frequencies = getFrequencies(lines);
         int res = 1;
         for(int i = 0; i < 3; i++) {
             int mapFreq = Collections.min(frequencies.values());
