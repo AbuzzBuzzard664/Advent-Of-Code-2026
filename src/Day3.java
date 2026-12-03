@@ -46,6 +46,7 @@ public class Day3 implements IDay {
         }
         
         for(int i = 0; i < xs.length; i++) {
+            if (!grid[ys[i]][xs[i]]) {
                 return false;
             }
         }
