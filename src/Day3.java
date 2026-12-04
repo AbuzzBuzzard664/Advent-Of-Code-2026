@@ -2,7 +2,7 @@ import java.util.*;
 
 public class Day3 implements IDay {
 
-    public boolean[][] getGrid(List<String> lines) {
+    private boolean[][] getGrid(List<String> lines) {
         boolean[][] grid = new boolean[lines.size()][lines.get(0).length()];
         for(int y = 0; y < lines.size(); y++) {
             for(int x = 0; x < lines.get(y).length(); x++) {
@@ -36,11 +36,11 @@ public class Day3 implements IDay {
         return squares;
     }
 
-    public boolean inBounds(int x, int y, int xsize, int ysize) {
+    private boolean inBounds(int x, int y, int xsize, int ysize) {
         return x >=0 && y >= 0 && x < xsize && y < ysize;
     }
 
-    public boolean isSquare(int[] xs, int[] ys, boolean[][] grid) {
+    private boolean isSquare(int[] xs, int[] ys, boolean[][] grid) {
         if (xs.length != 3) {
             return false;   
         }

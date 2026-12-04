@@ -20,7 +20,7 @@ public class Day1 implements IDay {
         return res; 
     }
 
-    public static Map<String, Integer> getFrequencies(List<String> lines) {
+    private static Map<String, Integer> getFrequencies(List<String> lines) {
         Map<String, Integer> frequencies = new HashMap<>();
         for(String line: lines) {
             if (frequencies.containsKey(line.trim())) {

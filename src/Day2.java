@@ -34,7 +34,7 @@ public class Day2 implements IDay {
         }
 
         int curr = 0; 
-        long res = 0;
+        int res = 0;
 
         for (int step = 0; step < totalChars; step++) {
             for (int dist = 6; dist >= 1; dist--) {
