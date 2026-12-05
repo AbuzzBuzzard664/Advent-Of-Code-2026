@@ -57,7 +57,7 @@ public class Main {
         try {
             long start = System.nanoTime();
             Number result = part.get();
-            double ms = (System.nanoTime() - start) / 1_000_000.0;
+            double ms = (System.nanoTime() - start) / 1000000.0;
             System.out.printf("%s: %s (%.2f ms)%n", label, result, ms);
         } catch (UnsupportedOperationException e) {
             System.out.println(label + ": not implemented yet");
