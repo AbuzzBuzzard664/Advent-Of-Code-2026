@@ -34,7 +34,7 @@ public class Day5 implements IDay {
     }
 
     @Override
-    public Number part_1(String input) {
+    public String part_1(String input) {
         List<Button> buttons = parseButtons(input);
 
         Set<Long> reachable = new HashSet<>();
@@ -60,7 +60,7 @@ public class Day5 implements IDay {
         for (long num : reachable) {
             res += num;
         }
-        return res;
+        return res + "";
     }
 
     private List<Button> parseButtons(String input) {
@@ -74,7 +74,7 @@ public class Day5 implements IDay {
     }
 
     @Override
-    public Number part_2(String input) {
+    public String part_2(String input) {
         List<Button> buttons = parseButtons(input);
 
         Set<Long> visited = new HashSet<>();
@@ -98,6 +98,6 @@ public class Day5 implements IDay {
         for (long num : visited) {
             res += num;
         }
-        return res;
+        return res + "";
     }
 }

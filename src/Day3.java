@@ -13,7 +13,7 @@ public class Day3 implements IDay {
     }
 
     @Override
-    public Number part_1(String input) {
+    public String part_1(String input) {
         List<String> lines = get_lines(input);
         boolean[][] grid = getGrid(lines);
         int squares = 0;
@@ -33,7 +33,7 @@ public class Day3 implements IDay {
                 }
             }
         }
-        return squares;
+        return squares + "";
     }
 
     private boolean inBounds(int x, int y, int xsize, int ysize) {
@@ -54,7 +54,7 @@ public class Day3 implements IDay {
     }
 
     @Override
-    public Number part_2(String input) {
+    public String part_2(String input) {
         List<String> lines = get_lines(input);
         boolean[][] grid = getGrid(lines);
         int squares = 0;
@@ -77,6 +77,6 @@ public class Day3 implements IDay {
                 }
             }
         }
-        return squares;
+        return squares + "";
     }
 }

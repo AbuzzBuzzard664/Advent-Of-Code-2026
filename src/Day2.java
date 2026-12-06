@@ -2,7 +2,7 @@
 public class Day2 implements IDay {
 
     @Override
-    public Number part_1(String input) {
+    public String part_1(String input) {
         String repeating = "roygbv";
         int index = 0;
         int res = 0;
@@ -16,11 +16,11 @@ public class Day2 implements IDay {
                 }
             }
         }  
-        return res;
+        return res + "";
     }
 
     @Override
-    public Number part_2(String input) {
+    public String part_2(String input) {
         String repeating = "roygbv";
         int[] counts = new int[6];
         int totalChars = 0;
@@ -48,6 +48,6 @@ public class Day2 implements IDay {
             }
         }
 
-        return res;
+        return res + "";
     }
 }

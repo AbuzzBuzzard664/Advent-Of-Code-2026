@@ -53,10 +53,10 @@ public class Main {
         }
     }
 
-    private static void runPart(String label, Supplier<Number> part) {
+    private static void runPart(String label, Supplier<String> part) {
         try {
             long start = System.nanoTime();
-            Number result = part.get();
+            String result = part.get();
             double ms = (System.nanoTime() - start) / 1000000.0;
             System.out.printf("%s: %s (%.2f ms)%n", label, result, ms);
         } catch (UnsupportedOperationException e) {

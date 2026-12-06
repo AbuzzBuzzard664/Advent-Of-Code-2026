@@ -3,13 +3,13 @@ import java.util.*;
 public class Day4 implements IDay {
 
     @Override
-    public Number part_1(String input) {
+    public String part_1(String input) {
         List<String> lines = get_lines(input);
         int res = 0;
         for(String line: lines) {
             res += minInstructions(line);    
         }
-        return res;
+        return res + "";
     }
 
     private int minInstructions(String seq) {
@@ -39,8 +39,8 @@ public class Day4 implements IDay {
     }
 
     @Override
-    public Number part_2(String input) {
+    public String part_2(String input) {
         String line = input.replaceAll("\\s+", "").trim();
-        return minInstructions(line);
+        return minInstructions(line) + "";
     }
 }

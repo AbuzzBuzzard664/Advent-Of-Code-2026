@@ -3,7 +3,7 @@ import java.util.*;
 public class Day1 implements IDay {
 
     @Override
-    public Number part_1(String input) {
+    public String part_1(String input) {
         List<String> lines = get_lines(input);
         Map<String, Integer> frequencies = getFrequencies(lines);
         int res = 1;
@@ -17,7 +17,7 @@ public class Day1 implements IDay {
                 }
             }
         }
-        return res; 
+        return res + ""; 
     }
 
     private static Map<String, Integer> getFrequencies(List<String> lines) {
@@ -33,7 +33,7 @@ public class Day1 implements IDay {
     }
 
     @Override
-    public Number part_2(String input) {
+    public String part_2(String input) {
         List<String> lines = get_lines(input);
         Map<String, Integer> frequencies = getFrequencies(lines);
         int res = 1;
@@ -47,6 +47,6 @@ public class Day1 implements IDay {
                 }
             }
         }
-        return res; 
+        return res + ""; 
     }
 }
