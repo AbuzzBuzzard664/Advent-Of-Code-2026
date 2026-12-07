@@ -91,7 +91,7 @@ public class Day6 implements IDay {
     }
     
     private class Point {
-        private int x, y;
+        private final int x, y;
 
         public Point(int inx, int iny) {
             x = inx;
