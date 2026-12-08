@@ -45,7 +45,7 @@ public class Day7 implements IDay {
     public String part_1(String input) {
         List<String> lines = get_lines(input);
 
-        // we can ignore duplicated for part1, sinve they don't matter
+        // we can ignore duplicated for part1, since they don't matter
         Map<String, String> rules = new HashMap<>();
         for(String line: lines) {
             String target = line.split(" ", 2)[0];
@@ -121,7 +121,7 @@ public class Day7 implements IDay {
                     piv = i;
                 }
             }
-            //if column is all 0's, varaible is unconstrained
+            //if column is all 0's, variable is unconstrained
             if(Math.abs(matrix[piv][c]) < 1e-9) {
                 continue;
             }
@@ -156,7 +156,7 @@ public class Day7 implements IDay {
     public String part_2(String input) {
         List<String> lines = get_lines(input);
 
-        //uses a list instead of a map so duplicate rules are deleted
+        //uses a list instead of a map so duplicate rules are kept (not deleted)
         List<Matcher> rules = new ArrayList<>();
         Map<String, Integer> varIds = new HashMap<>();
 

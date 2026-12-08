@@ -1,17 +1,38 @@
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class Day5 implements IDay {
 
-    public class Button {
-        private final String label;
+    @Override
+    public String part_1(String input) {
+        List<String> buttons = parseButtons(input);
 
-        public Button(String label) {
-            this.label = label;
+        Set<Long> reachable = new HashSet<>();
+        reachable.add(0L);
+
+        Set<Long> curr = new HashSet<>();
+        curr.add(0L);
+
+        for (int step = 1; step <= 3; step++) {
+            Set<Long> next = new HashSet<>();
+
+            for (long val : curr) {
+                for (String btn : buttons) {
+                    long nextVal = press(btn, val);
+                    reachable.add(nextVal);
+                    next.add(nextVal);
+                }
+            }
+            curr = next;
         }
 
-        public long press(long current) {
+        long res = 0;
+        for (long num : reachable) {
+            res += num;
+        }
+        return res + "";
+    }
+
+    private long press(String label, long current) {
             if (label.equals("oct")) {
                 return Long.parseLong(Long.toOctalString(current));
             } else if (label.equals("bksp")) {
@@ -31,51 +52,19 @@ public class Day5 implements IDay {
                 return Long.parseLong(current + label);
             }
         }
-    }
 
-    @Override
-    public String part_1(String input) {
-        List<Button> buttons = parseButtons(input);
-
-        Set<Long> reachable = new HashSet<>();
-        reachable.add(0L);
-
-        Set<Long> curr = new HashSet<>();
-        curr.add(0L);
-
-        for (int step = 1; step <= 3; step++) {
-            Set<Long> next = new HashSet<>();
-
-            for (long val : curr) {
-                for (Button btn : buttons) {
-                    long nextVal = btn.press(val);
-                    reachable.add(nextVal);
-                    next.add(nextVal);
-                }
-            }
-            curr = next;
-        }
-
-        long res = 0;
-        for (long num : reachable) {
-            res += num;
-        }
-        return res + "";
-    }
-
-    private List<Button> parseButtons(String input) {
-        List<Button> buttons = new ArrayList<>();
-        Matcher matcher = Pattern.compile("\\[(.*?)\\]").matcher(input);
-
-        while (matcher.find()) {
-            buttons.add(new Button(matcher.group(1).trim()));
+    private List<String> parseButtons(String input) {
+        List<String> buttons = new ArrayList<>();
+        String[] slices = input.split("\\s+");
+        for (String slice: slices) {
+            buttons.add(slice.substring(1, slice.length()-1));
         }
         return buttons;
     }
 
     @Override
     public String part_2(String input) {
-        List<Button> buttons = parseButtons(input);
+        List<String> buttons = parseButtons(input);
 
         Set<Long> visited = new HashSet<>();
         Queue<Long> queue = new ArrayDeque<>();
@@ -86,8 +75,8 @@ public class Day5 implements IDay {
         while (!queue.isEmpty()) {
             long curr = queue.poll();
 
-            for (Button btn : buttons) {
-                long next = btn.press(curr);
+            for (String btn : buttons) {
+                long next = press(btn, curr);
                 if (next <= 9999 && visited.add(next)) {
                     queue.add(next);
                 }
