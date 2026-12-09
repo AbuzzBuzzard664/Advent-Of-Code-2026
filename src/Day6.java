@@ -124,14 +124,14 @@ public class Day6 implements IDay {
         }
         Map<Integer, Integer> dist1 = bfs(corner1, adj);
 
-        int corner3 = -1;
+        int corner2 = -1;
         for (int node : adj.keySet()) {
             if (adj.get(node).size() == 2 && dist1.get(node) == halfDst) {
-                corner3 = node;
+                corner2 = node;
                 break;
             }
         }
-        Map<Integer, Integer> dist3 = bfs(corner3, adj);
+        Map<Integer, Integer> dist3 = bfs(corner2, adj);
 
         Map<Integer, Point> grid = new HashMap<>();
         for(int node: adj.keySet()) {
